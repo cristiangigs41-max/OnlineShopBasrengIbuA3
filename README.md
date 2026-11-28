@@ -1,3 +1,9 @@
+# Online Shop Basreng Ibu A3
+
+**Link toko:** https://cristiangigs41-max.github.io/OnlineShopBasrengIbuA3/
+
+Arsitektur online: tampilan (GitHub Pages) -> API (Supabase Edge Function `supabase/functions/api`) -> database Postgres (schema `shop`) + Supabase Storage (foto).
+
 # Basreng Ibu A3 – Frontend (React + Vite)
 
     npm install
