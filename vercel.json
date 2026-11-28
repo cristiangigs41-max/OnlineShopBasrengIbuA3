@@ -1,0 +1,6 @@
+{
+  "rewrites": [
+    { "source": "/ai-chat", "destination": "/api/ai-chat" },
+    { "source": "/maps-resolve", "destination": "/api/maps-resolve" }
+  ]
+}
