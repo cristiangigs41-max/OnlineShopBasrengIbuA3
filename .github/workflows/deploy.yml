@@ -18,6 +18,8 @@ jobs:
       - run: npm run build
         env:
           BASE_PATH: /${{ github.event.repository.name }}/
+          VITE_API_URL: https://qknsnfcqabncsysqruki.supabase.co/functions/v1/api
+          VITE_FILES_URL: https://qknsnfcqabncsysqruki.supabase.co/storage/v1/object/public/uploads/
           VITE_GOOGLE_MAPS_KEY: ${{ secrets.VITE_GOOGLE_MAPS_KEY }}
           VITE_SUPABASE_URL: ${{ secrets.VITE_SUPABASE_URL }}
           VITE_SUPABASE_KEY: ${{ secrets.VITE_SUPABASE_KEY }}

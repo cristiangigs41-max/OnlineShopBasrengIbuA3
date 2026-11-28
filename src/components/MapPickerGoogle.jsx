@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import Icon from './Icon'
+import { API } from '../api'
 import { AREA, IN_AREA } from '../utils'
 
 // ── Google Maps langsung (Maps JavaScript API + Places + Geocoding) ──
@@ -158,7 +159,7 @@ export default function MapPicker({ value, onChange, onAddress }) {
     if (!hit && /^https?:\/\//i.test(text)) {
       setMsg('Membaca link Google Maps…')
       try {
-        const r = await fetch('/maps-resolve', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ url: text }) })
+        const r = await fetch(API + '/maps-resolve', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ url: text }) })
         const d = await r.json()
         hit = d.lat != null ? { lat: d.lat, lng: d.lng, name: '' } : null
       } catch { /* ditangani di bawah */ }

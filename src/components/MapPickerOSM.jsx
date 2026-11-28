@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import Icon from './Icon'
+import { API } from '../api'
 
 // Peta OpenStreetMap + Leaflet (gratis, tanpa key). Pencarian: Overpass (semua tempat bernama di kecamatan) + Photon + Nominatim.
 const CDN = 'https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/'
@@ -245,7 +246,7 @@ export default function MapPickerOSM({ value, onChange, onAddress }) {
     if (!hit && /^https?:\/\//i.test(text)) {
       setMsg('Membaca link Google Maps…')
       try {
-        const r = await fetch('/maps-resolve', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ url: text }) })
+        const r = await fetch(API + '/maps-resolve', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ url: text }) })
         const d = await r.json()
         hit = d.lat != null && IN_ID(d.lat, d.lng) ? { lat: d.lat, lng: d.lng, name: '' } : null
       } catch { /* di bawah */ }

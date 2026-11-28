@@ -1,7 +1,7 @@
 // Alamat backend API Node.js (database MySQL: basreng_ibua3prabumulih). Mode demo/penyimpanan lokal sudah dihapus:
 // semua data WAJIB lewat backend + database. '/api' diteruskan Vite ke http://127.0.0.1:8000 (lihat vite.config.js).
 export const API = (import.meta.env.VITE_API_URL || '/api').replace(/\/+$/, '')
-export const FILES = API.replace(/\/api\/?$/, '') + '/storage/'
+export const FILES = import.meta.env.VITE_FILES_URL || API.replace(/\/api\/?$/, '') + '/storage/'
 export const mediaUrl = (img) => (img.startsWith('/media/') ? import.meta.env.BASE_URL + img.slice(1) : /^(data:|https?:|\/)/.test(img) ? img : FILES + img)
 
 const KEY = 'a3_token'
