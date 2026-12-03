@@ -286,17 +286,23 @@
 .adm .st-wait{flex-basis:100%;max-width:none}
 .adm .st-cancel{margin-left:auto}
 
-/* HP: tiap pesanan jadi kartu (tanpa geser samping) */
+/* HP: tabel tetap tabel, bisa digeser ke samping (lihat semua kolom) */
 @media(max-width:760px){
-  .adm .tbl-orders,.adm .tbl-orders tbody,.adm .tbl-orders tr,.adm .tbl-orders td{display:block;width:100%}
-  .adm .tbl-orders thead{display:none}
-  .adm .tbl-wrap{margin:0;padding:0;overflow:visible}
-  .adm .tbl-orders tr{border:1px solid var(--hair);border-radius:14px;padding:6px 14px 12px;margin-bottom:14px;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.04)}
-  .adm .tbl-orders td{padding:10px 0;border-bottom:1px dashed var(--hair-2);display:grid;grid-template-columns:84px 1fr;gap:10px;text-align:left}
-  .adm .tbl-orders td:last-child{border-bottom:0;padding-bottom:2px}
-  .adm .tbl-orders td::before{content:attr(data-label);font-size:11.5px;font-weight:700;color:var(--tx-3);text-transform:uppercase;letter-spacing:.03em;padding-top:2px}
-  .adm .tbl-orders td.num{text-align:left}
-  .adm .tbl-orders tbody tr:hover td{background:transparent}
+  .adm .tbl-wrap{margin:0 -16px;padding:0 16px 10px;overflow-x:auto;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;scrollbar-width:thin;scrollbar-color:var(--ac-m) var(--hair-2)}
+  .adm .tbl-wrap::-webkit-scrollbar{height:8px}
+  .adm .tbl-wrap::-webkit-scrollbar-track{background:var(--hair-2);border-radius:99px}
+  .adm .tbl-wrap::-webkit-scrollbar-thumb{background:var(--ac-m);border-radius:99px}
+  .adm .tbl-orders{min-width:760px;font-size:13px}
+  .adm .tbl-orders th{padding:9px 12px}
+  .adm .tbl-orders td{padding:12px;white-space:normal;vertical-align:top}
+  .adm .tbl-orders th:nth-child(1),.adm .tbl-orders td:nth-child(1){min-width:104px}
+  .adm .tbl-orders th:nth-child(2),.adm .tbl-orders td:nth-child(2){min-width:210px}
+  .adm .tbl-orders th:nth-child(3),.adm .tbl-orders td:nth-child(3){min-width:200px}
+  .adm .tbl-orders th:nth-child(4),.adm .tbl-orders td:nth-child(4){min-width:96px}
+  .adm .tbl-orders th:nth-child(5),.adm .tbl-orders td:nth-child(5){min-width:170px}
+  .adm .tbl-orders td:nth-child(1){position:sticky;left:0;background:#fff;z-index:1;box-shadow:6px 0 8px -6px rgba(0,0,0,.12)}
+  .adm .tbl-orders th:nth-child(1){position:sticky;left:0;z-index:2}
+  .adm .tbl-orders tbody tr:hover td:nth-child(1){background:#fff}
   .adm .st-act{max-width:none}
   .adm .st-next{flex:1 1 auto;min-height:42px}
   .adm .st-cancel{padding:10px 4px}
@@ -320,3 +326,6 @@ img,video,iframe{max-width:100%}
   .mapbox{height:280px}
   .map-g form>*{flex:1 1 100%}
 }
+
+.adm .tbl-hint{display:none;margin:2px 0 0;text-align:center;font-size:12px;color:var(--tx-3)}
+@media(max-width:760px){.adm .tbl-hint{display:block}}

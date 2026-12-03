@@ -20,6 +20,7 @@ export default function OrderTable({ list, onStatus, onProof }) {
         </tr>
       ))}
     </tbody></table></div>
+    <p className="tbl-hint">← Geser tabel ke samping untuk melihat kolom lain →</p>
     {open && <OrderDetail o={open} onClose={() => setDetail(null)} />}
   </>)
 }
