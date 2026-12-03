@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { useFetch } from '../../hooks'
 import OrderTable from '../../components/OrderTable'
+import ReportCharts from '../../components/ReportCharts'
 import { rupiah } from '../../utils'
 import Icon from '../../components/Icon'
 import { PageHead, Loading } from '../../components/AdminUI'
@@ -39,6 +40,7 @@ export default function Report() {
         <div className="gold"><b>{rupiah(data.total)}</b><small>Total pendapatan</small></div>
         <div><b>{rupiah(Math.round(avg))}</b><small>Rata-rata per pesanan</small></div>
       </div>
+      <ReportCharts orders={data.orders || []} from={from} to={to} />
       <section className="panel"><div className="panel-h"><h3>Rincian pesanan</h3></div><OrderTable list={data.orders || []} /></section>
     </>}
   </>)
