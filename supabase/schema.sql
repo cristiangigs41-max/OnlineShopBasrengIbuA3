@@ -339,7 +339,7 @@ begin
   select * into o from orders where id = p_order for update;
   if not found then perform a3_err('Pesanan tidak ditemukan.'); end if;
   if o.payment_method <> 'COD (Bayar di Tempat)' then perform a3_err('Hanya pesanan COD yang memerlukan bukti ini.'); end if;
-  if o.status <> 'Dikirim' then perform a3_err('Bukti bayar COD bisa diunggah saat pesanan sedang dikirim.'); end if;
+  if o.status not in ('Dikirim', 'Selesai') then perform a3_err('Bukti bayar COD bisa diunggah saat pesanan dikirim atau selesai.'); end if;
   if coalesce(p_proof, '') = '' then perform a3_err('Pilih foto bukti pembayaran.'); end if;
   update orders set delivery_proof = p_proof where id = o.id returning * into o;
   return a3_order_json(o);
