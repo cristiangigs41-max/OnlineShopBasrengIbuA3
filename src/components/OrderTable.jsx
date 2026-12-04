@@ -43,7 +43,7 @@ function StatusActions({ o, onStatus, onProof }) {
   const isProcess = nextStatus === 'Diproses'
   const wait = isFinish && cod && !o.delivery_proof
   const needReview = !!proof && isProcess && !cod
-  const canUpload = cod && (o.status === 'Dikirim' || o.status === 'Selesai') && !!onProof
+  const canUpload = cod && o.status === 'Dikirim' && !!onProof
   const cancel = () => { if (window.confirm(`Batalkan pesanan ${o.code}? Stok akan dikembalikan.`)) onStatus(o.id, 'Dibatalkan') }
   const pick = async (e) => {
     const file = e.target.files?.[0]; e.target.value = ''
